@@ -3,6 +3,14 @@
 All notable changes to Lazberry PLY are documented here. This project follows
 [semantic versioning](https://semver.org/).
 
+## [0.8.1] - 2026-12-03
+
+### Changed
+
+- The empty viewport shows a low-poly, vertex-colored raspberry instead of the
+  colored cube. It ships as a 31 kB PLY (1,496 triangles) and is read by the
+  viewer's own PLY parser.
+
 ## [0.8.0] - 2026-12-03
 
 ### Added
