@@ -1,5 +1,6 @@
 import{parsePly}from'./ply.js';
 import{transferableSplatBuffers}from'./splat.js';
+import{gunzip,isGzip,parseSpz}from'./spz.js';
 import{decodeLasPoints,parseLas,parseLasHeader,transferableLasBuffers}from'./las.js';
 import{createLazPerf}from'laz-perf/lib/worker/index.js';
 import lazPerfWasmUrl from'laz-perf/lib/worker/laz-perf.wasm?url';
@@ -31,9 +32,10 @@ self.onmessage=async event=>{
     const{buffer,extension}=event.data;
     let model;
     if(extension==='ply')model=parsePly(buffer);
+    else if(extension==='spz')model=parseSpz(isGzip(buffer)?await gunzip(buffer):buffer);
     else if(extension==='las'||extension==='laz')model=parseLasHeader(buffer).compressed?await parseLaz(buffer):parseLas(buffer);
     else throw new Error(`Unsupported point-cloud format: ${extension||'unknown'}`);
-    const transfers=extension==='ply'?[model.positions.buffer,model.colors.buffer,model.indices.buffer,...(model.normals?[model.normals.buffer]:[]),...transferableSplatBuffers(model.splat)]:transferableLasBuffers(model);
+    const transfers=extension==='ply'||extension==='spz'?[model.positions.buffer,model.colors.buffer,model.indices.buffer,...(model.normals?[model.normals.buffer]:[]),...transferableSplatBuffers(model.splat)]:transferableLasBuffers(model);
     self.postMessage({model},transfers);
   }catch(error){self.postMessage({error:error instanceof Error?error.message:String(error)})}
 };

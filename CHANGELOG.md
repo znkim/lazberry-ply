@@ -3,6 +3,32 @@
 All notable changes to Lazberry PLY are documented here. This project follows
 [semantic versioning](https://semver.org/).
 
+## [0.8.0] - 2026-12-03
+
+### Added
+
+- Niantic **SPZ** Gaussian splat files (`.spz`, versions 1–3) open alongside PLY.
+  They are decompressed and decoded locally in the worker and rendered with the
+  existing splat renderer using their base (degree-0) color. Coordinates are
+  converted to the 3DGS PLY convention, so a scene looks the same from either
+  format.
+- **F** fits the model to the view, like the Fit button.
+- X, Y and Z toolbar buttons look along an axis; clicking the same one again
+  flips to the opposite side.
+
+### Changed
+
+- Viewport-first layout: the viewport fills the window and controls float over
+  it. A file chip (top left) opens files, chips (top right) summarize the model,
+  and a bottom toolbar holds Fit, projection, rotation, axis views, the Display
+  panel, file details and the theme toggle. Panels open above the toolbar and
+  close with **Esc**. Keyboard hints moved into the file details panel.
+- New logo: a bolder six-drupelet raspberry that stays legible at favicon size.
+  In the app the berry is redrawn to match the open file — dots for point
+  clouds, a low-poly mesh for meshes, soft blobs for Gaussian splats — and the
+  tab icon follows it.
+- Raspberry accent color replaces blue in controls and overlays.
+
 ## [0.7.1] - 2026-10-07
 
 ### Changed
