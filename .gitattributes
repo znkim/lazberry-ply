@@ -5,3 +5,4 @@
 *.jpeg binary
 *.wasm binary
 test-data/sample-splat.ply binary
+src/assets/preview-raspberry.ply binary
