@@ -3,81 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A private, client-side PLY, LAS, and LAZ point-cloud viewer">
-  <meta name="theme-color" content="#091018">
-  <link rel="icon" href="/lazberry-ply/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="A private, client-side PLY, SPZ, LAS, and LAZ point-cloud viewer">
+  <meta name="theme-color" content="#080b10">
+  <link id="favicon" rel="icon" href="/lazberry-ply/favicon.svg" type="image/svg+xml">
   <title>Lazberry PLY Viewer</title>
-  <script type="module" crossorigin src="/lazberry-ply/assets/index-Dic-nSRh.js"></script>
-  <link rel="stylesheet" crossorigin href="/lazberry-ply/assets/index-BdGxZpqE.css">
+  <script type="module" crossorigin src="/lazberry-ply/assets/index-2jzUoErz.js"></script>
+  <link rel="stylesheet" crossorigin href="/lazberry-ply/assets/index-BAiEgh91.css">
 </head>
 <body>
   <main id="app">
     <canvas id="viewport" aria-label="3D point-cloud viewport"></canvas>
-    <div id="drop-zone" role="button" tabindex="0" aria-label="Open a PLY, LAS, or LAZ file">
-      <strong>Drop a PLY, LAS, or LAZ file here</strong><span>or click to choose a file</span>
+    <div id="drop-zone" role="button" tabindex="0" aria-label="Open a PLY, SPZ, LAS, or LAZ file">
+      <strong>Drop a PLY, SPZ, LAS, or LAZ file here</strong><span>or click to choose a file</span>
       <small>Point clouds stay on this device</small>
     </div>
-    <input id="file-input" type="file" accept=".ply,.las,.laz" hidden>
+    <input id="file-input" type="file" accept=".ply,.spz,.las,.laz" hidden>
     <header class="topbar">
-      <div class="brand"><img class="mark" src="/lazberry-ply/favicon.svg" alt=""><div><b>Lazberry PLY</b><small id="file-name">No file open</small></div></div>
-      <button id="theme" class="icon-button" aria-label="Toggle light and dark theme" title="Toggle background and grid colors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18V3Z"/><circle cx="12" cy="12" r="9"/></svg></button>
+      <button id="open-file" class="file-chip" type="button" title="Open a PLY, SPZ, LAS, or LAZ file" aria-label="Open a file">
+        <svg id="logo" class="logo" data-kind="points" xmlns="http://www.w3.org/2000/svg" viewBox="10 10 44 46" aria-hidden="true">
+          <defs>
+            <radialGradient id="splat-a"><stop offset="0" stop-color="#e5265f"/><stop offset=".55" stop-color="#e5265f" stop-opacity=".75"/><stop offset="1" stop-color="#e5265f" stop-opacity="0"/></radialGradient>
+            <radialGradient id="splat-b"><stop offset="0" stop-color="#ff7aa5"/><stop offset=".55" stop-color="#ff7aa5" stop-opacity=".7"/><stop offset="1" stop-color="#ff7aa5" stop-opacity="0"/></radialGradient>
+            <radialGradient id="splat-c"><stop offset="0" stop-color="#a8163f"/><stop offset=".55" stop-color="#a8163f" stop-opacity=".8"/><stop offset="1" stop-color="#a8163f" stop-opacity="0"/></radialGradient>
+            <radialGradient id="splat-g"><stop offset="0" stop-color="#3fae5a"/><stop offset=".6" stop-color="#3fae5a" stop-opacity=".8"/><stop offset="1" stop-color="#3fae5a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g data-logo="points">
+            <circle cx="21" cy="29" r="5.6" fill="#f0558a"/><circle cx="32" cy="29" r="5.6" fill="#ff7aa5"/><circle cx="43" cy="29" r="5.6" fill="#e5265f"/>
+            <circle cx="26.5" cy="38.5" r="5.6" fill="#e5265f"/><circle cx="37.5" cy="38.5" r="5.6" fill="#c81d52"/><circle cx="32" cy="48" r="5.6" fill="#a8163f"/>
+            <path d="M32 22c-3.5-3.2-8.4-3.2-11.5-1 3 2.9 7.4 3.2 11.5 1Zm0 0c3.5-3.2 8.4-3.2 11.5-1-3 2.9-7.4 3.2-11.5 1Z" fill="#3fae5a"/>
+            <path d="M32 21.500c0-3.4 1.1-5.8 3.4-7.6" fill="none" stroke="#3fae5a" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <g data-logo="mesh" stroke="#ffd3e0" stroke-width="1.2" stroke-linejoin="round">
+            <path d="M15 26.5 32 24 22.5 40.500Z" fill="#f0558a"/><path d="M32 24 49 26.5 41.5 40.500Z" fill="#e5265f"/>
+            <path d="M32 24 41.5 40.500H22.500Z" fill="#ff7aa5"/><path d="M22.5 40.500H41.500L32 54Z" fill="#a8163f"/>
+            <path d="M32 22.5 20.5 21 26 17.500Zm0 0 11.5-1.500L38 17.500Z" fill="#3fae5a" stroke="#bff0cb"/>
+            <path d="M32 22.5 35.4 14" fill="none" stroke="#3fae5a" stroke-width="2.6" stroke-linecap="round"/>
+            <g fill="#fff" stroke="none"><circle cx="15" cy="26.5" r="1.7"/><circle cx="32" cy="24" r="1.7"/><circle cx="49" cy="26.5" r="1.7"/><circle cx="22.5" cy="40.5" r="1.7"/><circle cx="41.5" cy="40.5" r="1.7"/><circle cx="32" cy="54" r="1.7"/></g>
+          </g>
+          <g data-logo="splat">
+            <ellipse cx="32" cy="48" rx="8" ry="7" fill="url(#splat-c)"/>
+            <ellipse cx="26" cy="39.5" rx="9.5" ry="7" fill="url(#splat-c)" transform="rotate(-20 26 39.5)"/>
+            <ellipse cx="38" cy="39.5" rx="9.5" ry="7" fill="url(#splat-a)" transform="rotate(25 38 39.5)"/>
+            <ellipse cx="20.5" cy="29.5" rx="8.5" ry="7" fill="url(#splat-a)" transform="rotate(-30 20.5 29.5)"/>
+            <ellipse cx="43.5" cy="29.5" rx="8.5" ry="7" fill="url(#splat-a)" transform="rotate(30 43.5 29.5)"/>
+            <ellipse cx="32" cy="30" rx="10" ry="7" fill="url(#splat-b)" transform="rotate(8 32 30)"/>
+            <ellipse cx="25" cy="20" rx="8.5" ry="3.8" fill="url(#splat-g)" transform="rotate(12 25 20)"/>
+            <ellipse cx="39" cy="20" rx="8.5" ry="3.8" fill="url(#splat-g)" transform="rotate(-12 39 20)"/>
+            <ellipse cx="34" cy="15.5" rx="2.8" ry="5.5" fill="url(#splat-g)" transform="rotate(22 34 15.5)"/>
+          </g>
+        </svg>
+        <span id="file-name">Open file</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="chips" class="chips" hidden><span id="chip-kind"></span><span id="chip-count" class="mono"></span><span id="chip-size" class="mono"></span><span id="chip-bbox" class="mono" title="Bounding box size (X × Y × Z)"></span></div>
     </header>
-    <aside class="panel">
-      <section><h2>Geometry</h2><dl class="stats">
-        <div><dt>Type</dt><dd id="kind">—</dd></div><div><dt>Vertices</dt><dd id="vertices">—</dd></div>
-        <div><dt>Triangles</dt><dd id="triangles">—</dd></div><div><dt>Displayed</dt><dd id="displayed">—</dd></div>
-        <div><dt>File size</dt><dd id="file-size">—</dd></div>
-      </dl></section>
-      <section><h2>Display</h2>
-        <div id="point-controls" class="geometry-controls">
-          <label class="toggle"><input id="show-cloud-points" type="checkbox" checked><span>Points</span></label>
-          <label>Point size <output id="point-size-value">2 px</output><input id="point-size" type="range" min="1" max="12" value="2" step="0.5"></label>
-          <label>Point limit <output id="point-limit-value">1,000,000</output><input id="point-limit" type="range" min="10000" max="5000000" value="1000000" step="10000"></label>
-        </div>
-        <div id="splat-controls" class="geometry-controls" hidden>
-          <label class="toggle"><input id="show-splats" type="checkbox" checked><span>Gaussian splats</span></label>
-          <label>Splat scale <output id="splat-scale-value">100%</output><input id="splat-scale" type="range" min="10" max="200" value="100" step="5"></label>
-          <label>Splat resolution <output id="splat-resolution-value">100%</output><input id="splat-resolution" type="range" min="25" max="100" value="100" step="5"></label>
-        </div>
-        <div id="mesh-controls" class="geometry-controls" hidden>
-          <label class="toggle"><input id="show-mesh" type="checkbox" checked><span>Mesh faces</span></label>
-          <label>Mesh opacity <output id="mesh-opacity-value">100%</output><input id="mesh-opacity" type="range" min="0" max="100" value="100" step="1"></label>
-          <label class="toggle"><input id="show-wireframe" type="checkbox"><span>Wireframe</span></label>
-          <label class="toggle"><input id="show-points" type="checkbox"><span>Vertices</span></label>
-          <label class="toggle"><input id="triangle-color" type="checkbox"><span>Triangle colors</span></label>
-          <label class="toggle"><input id="mesh-lighting" type="checkbox" checked><span>Lighting</span></label>
-          <label class="toggle"><input id="show-normal-colors" type="checkbox"><span>Normal colors</span></label>
-        </div>
-        <div id="point-normal-controls" class="geometry-controls" hidden>
-          <label class="toggle"><input id="point-lighting" type="checkbox"><span>Point lighting</span></label>
-          <label class="toggle"><input id="point-normal-colors" type="checkbox"><span>Point normal colors</span></label>
-          <label class="toggle"><input id="point-normal-vectors" type="checkbox"><span>Point normal vectors</span></label>
-        </div>
-        <label class="toggle"><input id="show-grid" type="checkbox" checked><span>Spatial grid box</span></label>
-        <label class="toggle"><input id="show-bbox" type="checkbox" checked><span>Bounding box</span></label>
-        <label class="toggle"><input id="show-edge" type="checkbox"><span>Edge</span></label>
-        <label class="toggle"><input id="show-edl" type="checkbox"><span>Eye Dome Lighting</span></label>
-        <label id="edl-strength-control" hidden>Eye Dome strength <output id="edl-strength-value">30%</output><input id="edl-strength" type="range" min="0" max="100" value="30" step="1"></label>
-      </section>
-      <section id="crs-section" hidden><h2>Coordinate system</h2><pre id="crs-value"></pre><details id="crs-wkt-details" hidden><summary>WKT</summary><pre id="crs-wkt"></pre></details></section>
-      <section><h2>Global BBox</h2><pre id="global-bbox">Min  —
-Max  —
-Size —</pre></section>
-      <section><h2>Local BBox <span class="hint" title="Coordinates relative to the center of the global bounding box">?</span></h2><pre id="local-bbox">Min  —
-Max  —
-Size —</pre></section>
-    </aside>
     <div class="axis-widget" aria-label="World axes">
       <canvas id="axis" width="112" height="112" tabindex="0" aria-label="Click an axis to face that direction"></canvas><span>WORLD</span>
-      <div class="axis-actions">
-        <button id="projection-mode" type="button" aria-pressed="false" title="Toggle perspective/isometric projection" aria-label="Perspective projection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v9m8-4.5-8 4.5-8-4.5M12 12v9"/></svg><span id="projection-label">PERSP</span></button>
-        <button id="trackball-rotation" type="button" aria-pressed="false" title="Toggle trackball rotation" aria-label="Trackball rotation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M7 7l10 10"/></svg><span>TRACK</span></button>
-        <button id="fit-view" title="Fit to view" aria-label="Fit to view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg><span>FIT</span></button>
-      </div>
     </div>
-    <div id="drop-overlay" class="screen-overlay" aria-hidden="true"><div class="overlay-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/></svg><strong>Drop a PLY, LAS, or LAZ file to open</strong><span>The current model will be replaced</span></div></div>
+    <div class="dock">
+      <aside id="display-panel" class="panel" aria-label="Display settings" hidden>
+        <section><h2>Display</h2>
+          <div id="point-controls" class="geometry-controls">
+            <label class="toggle"><input id="show-cloud-points" type="checkbox" checked><span>Points</span></label>
+            <label>Point size <output id="point-size-value">2 px</output><input id="point-size" type="range" min="1" max="12" value="2" step="0.5"></label>
+            <label>Point limit <output id="point-limit-value">1,000,000</output><input id="point-limit" type="range" min="10000" max="5000000" value="1000000" step="10000"></label>
+          </div>
+          <div id="splat-controls" class="geometry-controls" hidden>
+            <label class="toggle"><input id="show-splats" type="checkbox" checked><span>Gaussian splats</span></label>
+            <label>Splat scale <output id="splat-scale-value">100%</output><input id="splat-scale" type="range" min="10" max="200" value="100" step="5"></label>
+            <label>Splat resolution <output id="splat-resolution-value">100%</output><input id="splat-resolution" type="range" min="25" max="100" value="100" step="5"></label>
+          </div>
+          <div id="mesh-controls" class="geometry-controls" hidden>
+            <label class="toggle"><input id="show-mesh" type="checkbox" checked><span>Mesh faces</span></label>
+            <label>Mesh opacity <output id="mesh-opacity-value">100%</output><input id="mesh-opacity" type="range" min="0" max="100" value="100" step="1"></label>
+            <label class="toggle"><input id="show-wireframe" type="checkbox"><span>Wireframe</span></label>
+            <label class="toggle"><input id="show-points" type="checkbox"><span>Vertices</span></label>
+            <label class="toggle"><input id="triangle-color" type="checkbox"><span>Triangle colors</span></label>
+            <label class="toggle"><input id="mesh-lighting" type="checkbox" checked><span>Lighting</span></label>
+            <label class="toggle"><input id="show-normal-colors" type="checkbox"><span>Normal colors</span></label>
+          </div>
+          <div id="point-normal-controls" class="geometry-controls" hidden>
+            <label class="toggle"><input id="point-lighting" type="checkbox"><span>Point lighting</span></label>
+            <label class="toggle"><input id="point-normal-colors" type="checkbox"><span>Point normal colors</span></label>
+            <label class="toggle"><input id="point-normal-vectors" type="checkbox"><span>Point normal vectors</span></label>
+          </div>
+          <label class="toggle"><input id="show-grid" type="checkbox" checked><span>Spatial grid box</span></label>
+          <label class="toggle"><input id="show-bbox" type="checkbox" checked><span>Bounding box</span></label>
+          <label class="toggle"><input id="show-edge" type="checkbox"><span>Edge</span></label>
+          <label class="toggle"><input id="show-edl" type="checkbox"><span>Eye Dome Lighting</span></label>
+          <label id="edl-strength-control" hidden>Eye Dome strength <output id="edl-strength-value">30%</output><input id="edl-strength" type="range" min="0" max="100" value="30" step="1"></label>
+        </section>
+      </aside>
+      <aside id="info-panel" class="panel" aria-label="File details" hidden>
+        <section><h2>Geometry</h2><dl class="stats">
+          <div><dt>Type</dt><dd id="kind">—</dd></div><div><dt>Vertices</dt><dd id="vertices">—</dd></div>
+          <div><dt>Triangles</dt><dd id="triangles">—</dd></div><div><dt>Displayed</dt><dd id="displayed">—</dd></div>
+          <div><dt>File size</dt><dd id="file-size">—</dd></div>
+        </dl></section>
+        <section id="crs-section" hidden><h2>Coordinate system</h2><pre id="crs-value"></pre><details id="crs-wkt-details" hidden><summary>WKT</summary><pre id="crs-wkt"></pre></details></section>
+        <section><h2>Global BBox</h2><pre id="global-bbox">Min  —
+Max  —
+Size —</pre></section>
+        <section><h2>Local BBox <span class="hint" title="Coordinates relative to the center of the global bounding box">?</span></h2><pre id="local-bbox">Min  —
+Max  —
+Size —</pre></section>
+        <section><h2>Controls</h2><div class="keys"><span><kbd>Left drag</kbd> rotate</span><span><kbd>Right drag</kbd> pan</span><span><kbd>Wheel</kbd> zoom</span><span><kbd>A D</kbd> X axis</span><span><kbd>W S</kbd> Y axis</span><span><kbd>Q E</kbd> Z axis</span><span><kbd>F</kbd> fit</span></div></section>
+      </aside>
+      <nav class="toolbar" aria-label="Viewer toolbar">
+        <button id="fit-view" type="button" title="Fit to view (F)" aria-label="Fit to view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg><span>Fit</span><kbd>F</kbd></button>
+        <button id="projection-mode" type="button" aria-pressed="false" title="Toggle perspective/isometric projection" aria-label="Perspective projection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v9m8-4.5-8 4.5-8-4.5M12 12v9"/></svg><span id="projection-label">Perspective</span></button>
+        <button id="trackball-rotation" type="button" aria-pressed="false" title="Toggle turntable/trackball rotation" aria-label="Trackball rotation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16"/></svg><span id="rotation-label">Turntable</span></button>
+        <i class="divider" aria-hidden="true"></i>
+        <button class="axis-button axis-x" type="button" data-axis="X" title="Look along X (A, D) · click again to flip" aria-label="Look along X axis">X</button>
+        <button class="axis-button axis-y" type="button" data-axis="Y" title="Look along Y (W, S) · click again to flip" aria-label="Look along Y axis">Y</button>
+        <button class="axis-button axis-z" type="button" data-axis="Z" title="Look along Z (Q, E) · click again to flip" aria-label="Look along Z axis">Z</button>
+        <i class="divider" aria-hidden="true"></i>
+        <button id="display-toggle" type="button" aria-expanded="false" aria-controls="display-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Display</span></button>
+        <button id="info-toggle" class="icon-button" type="button" aria-expanded="false" aria-controls="info-panel" title="File details and controls" aria-label="File details and controls"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg></button>
+        <button id="theme" class="icon-button" type="button" aria-label="Toggle light and dark theme" title="Toggle background and grid colors"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 3a9 9 0 1 0 0 18V3Z"/><circle cx="12" cy="12" r="9"/></svg></button>
+      </nav>
+    </div>
+    <div class="corner"><span id="status">Open a PLY, SPZ, LAS, or LAZ file to begin</span><span id="app-version" aria-label="Application version"></span></div>
+    <div id="drop-overlay" class="screen-overlay" aria-hidden="true"><div class="overlay-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/></svg><strong>Drop a PLY, SPZ, LAS, or LAZ file to open</strong><span>The current model will be replaced</span></div></div>
     <div id="loading-overlay" class="screen-overlay" role="dialog" aria-modal="true" aria-labelledby="loading-title" hidden><div class="overlay-card loading-card"><strong id="loading-title">Opening 3D file</strong><span id="loading-stage">Reading file</span><div class="progress-track"><div id="loading-progress" class="progress-value"></div></div><output id="loading-percent">0%</output><button id="cancel-load">Cancel <kbd>Esc</kbd></button></div></div>
-    <footer><span><kbd>Left drag</kbd> rotate</span><span><kbd>Right drag</kbd> pan</span><span><kbd>Wheel</kbd> zoom</span><span><kbd>A D</kbd> X axis</span><span><kbd>W S</kbd> Y axis</span><span><kbd>Q E</kbd> Z axis</span><span id="status">Open a PLY, LAS, or LAZ file to begin</span><span id="app-version" aria-label="Application version"></span></footer>
   </main>
 </body>
 </html>
